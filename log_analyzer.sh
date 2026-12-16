@@ -3,7 +3,14 @@
 
 LOG="/var/log/syslog"
 
-echo "Top Errors:"
+echo "===== Log Analyzer ====="
+echo "Analyzing system errors..."
+echo
 
-grep -i "error" $LOG | sort | uniq -c | sort -nr | head
+grep -i "error" "$LOG" | \
+sed 's/^[^ ]* [^ ]* [^ ]* //' | \
+sort | uniq -c | sort -nr | head -10
+
+echo
+echo "===== Analysis Completed ====="
 
